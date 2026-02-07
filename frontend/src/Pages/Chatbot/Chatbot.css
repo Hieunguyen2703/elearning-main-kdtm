@@ -1,0 +1,168 @@
+/* Chat container styling */
+.chat-container {
+  display: flex;
+  max-height: calc(100vh - 80px);
+  flex-direction: column;
+  height: 100vh; /* Full height of viewport */
+  padding: 0;
+  margin: 0;
+}
+
+/* Main chat area */
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 16px;
+  background-color: #ffffff; /* Nền trắng để tập trung */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Shadow nhẹ */
+}
+
+/* Chat messages area */
+.chat-messages {
+  flex-grow: 1;
+  overflow-y: auto; /* Enable vertical scroll */
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Khoảng cách giữa các tin nhắn */
+}
+
+/* Chat message styling */
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+}
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); /* Shadow tinh tế */
+}
+
+/* Outgoing message (user) */
+.outgoing {
+  justify-content: flex-end;
+}
+
+.outgoing .chat-bubble {
+  background-color: #f8a7ba; /* Màu xanh lá nhẹ */
+  color: #000;
+  border-bottom-right-radius: 4px;
+}
+
+/* Incoming message (bot) */
+.incoming {
+  justify-content: flex-start;
+}
+
+.incoming .chat-bubble {
+  background-color: #e3f2fd; /* Màu xanh dương nhạt */
+  color: #333;
+  border-bottom-left-radius: 4px;
+}
+
+/* Chat time */
+.chat-time {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+  color: #333;
+}
+
+/* Chat input area */
+.chat-input {
+  display: flex;
+  padding: 12px;
+  background-color: #ffffff;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex-grow: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.chat-input input:focus {
+  outline: none;
+  border-color: #f8a7ba; /* Xanh lá khi focus */
+  box-shadow: 0 0 4px rgba(76, 175, 80, 0.3);
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 10px 16px;
+  border: none;
+  background-color: #f8a7ba; /* Xanh lá */
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.chat-input button:hover {
+  background-color: #e43a61; /* Màu đậm hơn khi hover */
+}
+
+/* Typing indicator animation */
+.typing-indicator {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 60px;
+  height: 20px;
+}
+
+.typing-indicator span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: #f8a7ba; /* Màu xanh lá */
+  border-radius: 50%;
+  animation: typing 1.5s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Scrollbar styling */
+.chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background-color: #f8a7ba; /* Xanh lá */
+  border-radius: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background-color: #f53562; /* Đậm hơn khi hover */
+}
